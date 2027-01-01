@@ -40,7 +40,7 @@ jobs:
           az bicep build -f apps/litellm/names.bicep --stdout |
             jq -r '.variables.names | "LITELLM_APP_RG=\(.appResourceGroup)\nLITELLM_CONTAINERAPP=\(.containerApp)\nLITELLM_ENV=\(.containerAppEnvironment)\nLITELLM_CERT=\(.customDomainCertificate)"' >> "$GITHUB_ENV"
 
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3
         with:
           client-id: ${{ secrets.LITELLM_GITHUB_DEPLOY_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
